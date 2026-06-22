@@ -1,0 +1,27 @@
+# Data files (large local databases and source files)
+*.db
+*.sqlite
+data/raw/
+data/cleaned/
+data/transformed/
+docs_archive/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+venv/
+.venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Power BI
+*.pbix
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

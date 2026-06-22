@@ -1,0 +1,133 @@
+// ============================================================
+// DAX Measures Library
+// Project: Global Maritime Carbon Emissions & Supply Chain
+//          Sustainability Intelligence Platform
+// Target: Power BI Semantic Model
+// Author: Taksha Naik
+// ============================================================
+
+// ------------------------------------------------------------
+// 1. Fleet Size & Counts
+// ------------------------------------------------------------
+Vessel Count = DISTINCTCOUNT('fact_emissions'[vessel_key])
+
+Active Flag States = DISTINCTCOUNT('dim_flag_state'[flag_state_key])
+
+Active Operators = DISTINCTCOUNT('dim_operator'[operator_key])
+
+
+// ------------------------------------------------------------
+// 2. Cumulative Activity Metrics
+// ------------------------------------------------------------
+Total CO2 Emissions (Mt) = SUM('fact_emissions'[total_co2_tonnes]) / 1000000.0
+
+Total Fuel Consumption (Mt) = SUM('fact_emissions'[total_fuel_tonnes]) / 1000000.0
+
+Total Distance (M nm) = SUM('dim_route'[total_distance_nm]) / 1000000.0
+
+Total sea time (k Hours) = SUM('dim_route'[time_at_sea_hours]) / 1000.0
+
+
+// ------------------------------------------------------------
+// 3. Efficiency & Intensity KPIs
+// ------------------------------------------------------------
+Average Speed (knots) = AVERAGE('dim_route'[avg_speed_knots])
+
+Average Sustainability Score = AVERAGE('fact_emissions'[sustainability_score])
+
+Fleet AER (g CO2/GT-nm) = 
+DIVIDE(
+    SUM('fact_emissions'[total_co2_tonnes]) * 1000.0,
+    SUMX('fact_emissions', RELATED('dim_vessel'[gross_tonnage]) * RELATED('dim_route'[total_distance_nm])),
+    0
+)
+
+Fleet EEOI (g CO2/t-nm) = 
+DIVIDE(
+    SUM('fact_emissions'[total_co2_tonnes]) * 1000000.0,
+    SUMX('fact_emissions', RELATED('dim_vessel'[deadweight]) * RELATED('dim_route'[total_distance_nm])),
+    0
+)
+
+
+// ------------------------------------------------------------
+// 4. Regulatory & Compliance Share
+// ------------------------------------------------------------
+CII D/E Rated Vessels = 
+CALCULATE(
+    [Vessel Count],
+    'fact_emissions'[cii_rating] IN { "D", "E" }
+)
+
+CII D/E Rated Vessels Share (%) = 
+DIVIDE(
+    [CII D/E Rated Vessels],
+    [Vessel Count],
+    0
+)
+
+Eco-Efficient Vessel Count = 
+CALCULATE(
+    [Vessel Count],
+    'fact_emissions'[sustainability_score] >= 75
+)
+
+Eco-Efficient Vessel Share (%) = 
+DIVIDE(
+    [Eco-Efficient Vessel Count],
+    [Vessel Count],
+    0
+)
+
+
+// ------------------------------------------------------------
+// 5. EU ETS Carbon Tax Liabilities (EUR Millions)
+// ------------------------------------------------------------
+Total ETS Cost 40pct (EUR M) = SUM('fact_emissions'[ets_cost_40pct]) / 1000000.0
+
+Total ETS Cost 70pct (EUR M) = SUM('fact_emissions'[ets_cost_70pct]) / 1000000.0
+
+Total ETS Cost 100pct (EUR M) = SUM('fact_emissions'[ets_cost_100pct]) / 1000000.0
+
+
+// ------------------------------------------------------------
+// 6. Year-over-Year (YoY) Change Calculations
+// ------------------------------------------------------------
+YoY Emissions Change (%) = 
+VAR CurrentEmissions = [Total CO2 Emissions (Mt)]
+VAR PrevEmissions = 
+    CALCULATE(
+        [Total CO2 Emissions (Mt)],
+        DATEADD('dim_time'[reporting_year], -1, YEAR)
+    )
+RETURN
+    IF(
+        ISBLANK(PrevEmissions),
+        BLANK(),
+        DIVIDE(CurrentEmissions - PrevEmissions, PrevEmissions, 0)
+    )
+
+YoY Fuel Productivity Change (%) = 
+VAR CurrentProd = DIVIDE([Total Distance (M nm)], [Total Fuel Consumption (Mt)], 0)
+VAR PrevProd = 
+    CALCULATE(
+        DIVIDE([Total Distance (M nm)], [Total Fuel Consumption (Mt)], 0),
+        DATEADD('dim_time'[reporting_year], -1, YEAR)
+    )
+RETURN
+    IF(
+        ISBLANK(PrevProd),
+        BLANK(),
+        DIVIDE(CurrentProd - PrevProd, PrevProd, 0)
+    )
+
+
+// ------------------------------------------------------------
+// 7. Fuel Type Ratios
+// ------------------------------------------------------------
+Alternative Fuel Share (%) = 
+DIVIDE(
+    SUM('dim_fuel'[Fuel_consumption_LNG_tonnes]),
+    SUM('fact_emissions'[total_fuel_tonnes]),
+    0
+)

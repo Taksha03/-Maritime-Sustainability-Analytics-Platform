@@ -46,8 +46,7 @@ The platform enables organizations to:
 12. [Strategic Business Recommendations](#-strategic-business-recommendations)
 13. [Technology Stack](#-technology-stack)
 14. [Repository Structure](#-repository-structure)
-15. [Resume Value](#-resume-value)
-16. [Future Enhancements](#-future-enhancements)
+15. [Future Enhancements](#-future-enhancements)
 
 ---
 
@@ -226,17 +225,6 @@ project_root/
     ├── recruiter_pack.md               # STAR interview answers and resume highlights
     └── project_elevator_pitch.md       # Elevator pitches (30-second and 2-minute drafts)
 ```
-
----
-
-## 👔 Resume Value
-
-Developing this platform demonstrates key competencies highly sought by data and BI hiring managers:
-* **Dimensional Modeling:** Practical experience designing Star Schemas, managing surrogate keys, and structuring active relationships (1:many, 1:1) in databases.
-* **Advanced SQL:** Writing production-grade analytical queries using Common Table Expressions (CTEs), window ranking functions, conditional aggregates, and performance indexes.
-* **Operational Business Impact:** Translating raw regulatory indicators (IMO CII, EU ETS) into financial carbon cost risk values and strategic opex saving scenarios.
-* **End-to-End Execution:** Developing the complete pipeline from raw CSV ingestion to feature engineering, time-series projections, and structured BI reporting layers.
-
 ---
 
 ## 🔮 Future Enhancements

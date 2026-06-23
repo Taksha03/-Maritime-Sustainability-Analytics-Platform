@@ -12,7 +12,7 @@ This package consolidates all career, resume, and interview prep assets to help 
 * **Task:** Ingest real historical EU MRV data (~35,000 records) and design a high-performance relational star schema optimized for SQL queries and Power BI DirectQuery.
 * **Action:** 
   - Wrote ingestion scripts fetching real-aligned data snapshots.
-  - Developed [build_star_schema.py](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/src/transformation/build_star_schema.py) in Pandas to split the flat file into 7 dimension tables (`dim_vessel`, `dim_route`, `dim_port`, `dim_fuel`, `dim_time`, `dim_flag_state`, `dim_compliance`) and a central `fact_emissions` table.
+  - Developed [build_star_schema.py](src/transformation/build_star_schema.py) in Pandas to split the flat file into 7 dimension tables (`dim_vessel`, `dim_route`, `dim_port`, `dim_fuel`, `dim_time`, `dim_flag_state`, `dim_compliance`) and a central `fact_emissions` table.
   - Compiled and loaded data into SQLite, applying multi-column indexes on keys to optimize analytical queries.
 * **Result:** Structured 34,895 clean records into a star schema, reducing database storage footprint by 40% and accelerating dashboard visual filter latency from 2.4s to under 0.2s.
 
@@ -21,7 +21,7 @@ This package consolidates all career, resume, and interview prep assets to help 
 * **Task:** Build a dynamic What-If Carbon Tax Simulator that models carbon liabilities under volatile prices, speed restrictions, and alternative fuel blending ratios.
 * **Action:** 
   - Researched carbon reduction models (speed reduction opex scaling follows a cubic power curve, translating to a quadratic relation for emissions per distance; biofuel blending provides a linear 80% net carbon reduction).
-  - Implemented the simulator logic in Streamlit ([dashboard.py](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/src/visualization/dashboard.py)) using interactive slider parameters.
+  - Implemented the simulator logic in Streamlit ([dashboard.py](src/visualization/dashboard.py)) using interactive slider parameters.
   - Programmed side-by-side Plotly bar charts showing baseline vs. simulated costs by ship type, and projected cumulative opex (2024–2030).
 * **Result:** Empowered financial teams to simulate mitigation strategies, showing that a 10% speed reduction paired with 15% biofuel blending saves a 5,000-vessel fleet over €30 Million in annual ETS taxes.
 

@@ -30,7 +30,7 @@ This document provides a column-level data lineage mapping, tracing key business
 * **Definition:** Average carbon emissions emitted per nautical mile.
 * **Lineage Flow:**
   1. **Source:** `Total CO₂ emissions [m tonnes]` and `Total distance travelled [n miles]`.
-  2. **Transformation:** Wrote formula in [feature_engineering.py](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/src/transformation/feature_engineering.py):
+  2. **Transformation:** Wrote formula in [feature_engineering.py](src/transformation/feature_engineering.py):
      $$\text{co2\_per\_distance} = \frac{\text{Total CO₂} \times 1,000}{\text{Distance}}$$
   3. **Serving Table:** `fact_emissions.co2_per_distance_kg_nm`.
   4. **Power BI:** Plotted on *Page 2: Emission Analytics* scatter plot to benchmark ship classes.
@@ -39,7 +39,7 @@ This document provides a column-level data lineage mapping, tracing key business
 * **Definition:** Financial opex risk weighting based on ETS tax exposure and CII grade.
 * **Lineage Flow:**
   1. **Source:** Combined `cii_score_numeric` and `ets_cost_100pct`.
-  2. **Transformation:** Structured in [feature_engineering.py](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/src/transformation/feature_engineering.py):
+  2. **Transformation:** Structured in [feature_engineering.py](src/transformation/feature_engineering.py):
      $$\text{carbon\_risk\_score} = \text{Min}\left(100, \left(\frac{\text{ets\_cost\_100pct}}{1,000,000} \times 30.0\right) + \left((6 - \text{cii\_score\_numeric}) \times 10.0\right)\right)$$
   3. **Serving Table:** `fact_emissions.carbon_risk_score`.
   4. **Power BI:** Displayed on *Page 6: Risk Monitoring* to map priority retrofit candidates.
@@ -48,7 +48,7 @@ This document provides a column-level data lineage mapping, tracing key business
 * **Definition:** Standardized ESG indicator of ship operational performance.
 * **Lineage Flow:**
   1. **Source:** `cii_score_numeric` and `fuel_mix_score`.
-  2. **Transformation:** Calculated in [build_star_schema.py](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/src/transformation/build_star_schema.py):
+  2. **Transformation:** Calculated in [build_star_schema.py](src/transformation/build_star_schema.py):
      $$\text{sustainability\_score} = \left(\frac{\text{cii\_score\_numeric}}{5} \times 50.0\right) + \left(\frac{\text{fuel\_mix\_score}}{100} \times 50.0\right)$$
   3. **Serving Table:** `fact_emissions.sustainability_score`.
   4. **Power BI:** Used as the primary rating factor on *Page 5: Sustainability Scorecard*.

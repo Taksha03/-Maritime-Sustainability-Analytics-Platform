@@ -58,7 +58,7 @@ The platform is built upon historical records aligned with the official **EU Mar
 * **Scope:** 22,463 records, ~3,200 unique merchant vessels.
 * **Temporal Range:** 7 years of operational reporting.
 * **Key Attributes:** Ship type, flag state, gross tonnage, fuel consumption (HFO, LFO, MDO, MGO, LNG), distance traveled, hours at sea, and at-berth emissions.
-* **Sample Preview:** A representative sample of the transformed dataset is provided at [data/sample/sample_emissions.csv](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/data/sample/sample_emissions.csv).
+* **Sample Preview:** A representative sample of the transformed dataset is provided at [data/sample/sample_emissions.csv](data/sample/sample_emissions.csv).
 
 ---
 
@@ -87,7 +87,7 @@ The data model is structured as a relational **Star Schema** to minimize data re
   * `dim_time`: Calendar attributes.
   * `dim_flag_state`: Flag state registrations (e.g., Panama, Liberia, Malta).
 
-The visual relations and foreign key coordinates are fully documented in the [architecture/star_schema.md](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/architecture/star_schema.md) file.
+The visual relations and foreign key coordinates are fully documented in the [architecture/star_schema.md](architecture/star_schema.md) file.
 
 ---
 
@@ -95,12 +95,12 @@ The visual relations and foreign key coordinates are fully documented in the [ar
 
 The repository includes a rich library of business intelligence queries partitioned into core queries and advanced analytics:
 
-* **Core Business Queries ([sql/business_queries.sql](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/sql/business_queries.sql)):**
+* **Core Business Queries ([sql/business_queries.sql](sql/business_queries.sql)):**
   * Total fleet emissions and fuel consumption trends by year.
   * Emissions contribution and intensity averages by vessel type.
   * Top 20 highest-emitting vessels and top 20 most efficient hulls.
   * Fleet concentration analysis (Pareto Principle check: top 24.4% of vessels produce 50% of emissions).
-* **Advanced Analytics ([sql/advanced_analytics.sql](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/sql/advanced_analytics.sql)):**
+* **Advanced Analytics ([sql/advanced_analytics.sql](sql/advanced_analytics.sql)):**
   * EU ETS phase-in cost liabilities (40% vs. 70% vs. 100% cost projections).
   * Fuel transition trends (historical HFO use vs. modern LNG adoption).
   * Speed vs. efficiency analysis (Slow Steaming operational impacts).
@@ -116,7 +116,7 @@ To support business analysis and scorecard creation, custom features were engine
 3. **Carbon Risk Score:** Identifies high-risk assets by weighting absolute ETS liability against operational CII compliance grades.
 4. **YoY Fleet Performance Trends:** Calculates year-over-year percentage improvements in emissions intensity and fuel productivity.
 
-*The feature engineering implementation is located at [src/feature_engineering.py](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/src/feature_engineering.py).*
+*The feature engineering implementation is located at [src/feature_engineering.py](src/feature_engineering.py).*
 
 ---
 
@@ -126,7 +126,7 @@ The predictive model forecasts total fleet emissions and compliance gaps through
 * **Models Evaluated:** ARIMA(1, 1, 0) and Gradient Boosted Decision Trees (GBDT).
 * **Results:** ARIMA was selected as the best-fit model for long-term linear trends, avoiding GBDT overfitting on sparse annual indices.
 * **Key Finding:** Under Business-As-Usual (BAU) trends, the fleet will reach **637.38 Mt CO₂** by 2030, leaving a **157.18 Mt gap** to meet the IMO's target (-30% emissions reduction).
-* **Visualization:** The forecast comparison plot is located at [visuals/forecasting/emissions_forecast_2030.png](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/visuals/forecasting/emissions_forecast_2030.png).
+* **Visualization:** The forecast comparison plot is located at [visuals/forecasting/emissions_forecast_2030.png](visuals/forecasting/emissions_forecast_2030.png).
 
 ---
 
@@ -137,7 +137,7 @@ Our reporting module compiles key operational insights across the fleet:
 2. **Stranded Asset Risk:** **23.94% of the fleet (766 vessels)** falls into the *High Stranded Asset Risk* band (classified as CII D or E with projected annual ETS costs exceeding €2.0 Million per vessel).
 3. **Speed & Scale Dynamics:** Design speed optimization yields significant efficiency improvements. A fleet-wide 10% speed reduction (slow steaming) reduces carbon emissions and ETS tax exposure by **12.30%** (saving **€1.48 Billion** annually).
 
-*Consolidated business summaries are available at [reports/executive_summary.md](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/reports/executive_summary.md) and [reports/esg_summary.md](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/reports/esg_summary.md).*
+*Consolidated business summaries are available at [reports/executive_summary.md](reports/executive_summary.md) and [reports/esg_summary.md](reports/esg_summary.md).*
 
 ---
 
@@ -148,8 +148,8 @@ Power BI dashboard design, KPI framework, DAX measures, reporting architecture, 
 Interactive dashboard pages and screenshots will be published in a future repository update.
 
 ### Core Serving Resources:
-* **DAX Measures Library ([powerbi/measures.dax](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/powerbi/measures.dax)):** 14 production-ready DAX formulas including `Total CO₂ Emissions`, `CII D/E Rated Vessels Share (%)`, `Fleet EEOI`, `YoY Emissions Change`, and `Alternative Fuel Share (%)` mapped to raw database fields.
-* **Visual Specifications & Layout Guide ([powerbi/dashboard_guide.md](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/powerbi/dashboard_guide.md)):** Detailed blueprint outlining canvas parameters (16:9), color palette coordinates, visual grids for 6 dashboards, tooltip hover card setups, and drill-through targets.
+* **DAX Measures Library ([powerbi/measures.dax](powerbi/measures.dax)):** 14 production-ready DAX formulas including `Total CO₂ Emissions`, `CII D/E Rated Vessels Share (%)`, `Fleet EEOI`, `YoY Emissions Change`, and `Alternative Fuel Share (%)` mapped to raw database fields.
+* **Visual Specifications & Layout Guide ([powerbi/dashboard_guide.md](powerbi/dashboard_guide.md)):** Detailed blueprint outlining canvas parameters (16:9), color palette coordinates, visual grids for 6 dashboards, tooltip hover card setups, and drill-through targets.
 
 ---
 
@@ -160,7 +160,7 @@ Based on SQL and Python data analytics, the platform outlines three key recommen
 2. **Target Retrofits on Stranded Hulls:** Direct efficiency retrofits (e.g., air lubrication, propulsion ducts) specifically to the 766 high-risk vessels to transition them to a compliant CII rating.
 3. **Establish Alternative Fuel Contracts:** Secure long-term off-take agreements for LNG and biofuel blends to meet upcoming FuelEU Maritime GHG intensity mandates, mitigating future carbon taxes.
 
-*Read the full recommendations in [reports/recommendations.md](file:///c:/Users/TAKSHA NAIK/OneDrive/Desktop/Global Maritime Carbon Emissions & Supply Chain Sustainability Intelligence Platform/reports/recommendations.md).*
+*Read the full recommendations in [reports/recommendations.md](reports/recommendations.md).*
 
 ---
 
